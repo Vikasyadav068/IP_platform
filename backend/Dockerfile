@@ -23,8 +23,9 @@ WORKDIR /app
 # Copy the built jar from build stage
 COPY --from=build /app/target/backend-0.0.1-SNAPSHOT.jar app.jar
 
-# Expose port 8080
-EXPOSE 8080
+# Expose port (Render will set PORT env variable)
+EXPOSE ${PORT:-8080}
 
 # Run the application
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Use PORT environment variable from Render, fallback to 8080
+ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar app.jar"]
